@@ -5,15 +5,44 @@ import { useQuote } from '../context/quoteStore';
 import { formatINR } from '../data/catalog';
 
 const COLOR_PRESETS = [
-  { label: 'Black / Lime', primary: '#12151C', secondary: '#242A36', accent: '#C9FF22' },
-  { label: 'White / Black', primary: '#F1F3F5', secondary: '#D1D5DB', accent: '#111318' },
-  { label: 'Royal / Sky', primary: '#1D4ED8', secondary: '#1E3A8A', accent: '#38BDF8' },
-  { label: 'Red / Gold', primary: '#B91C1C', secondary: '#450A0A', accent: '#FDE047' },
-  { label: 'Green / Gold', primary: '#065F46', secondary: '#022C22', accent: '#FACC15' },
+  {
+    label: 'Black / Lime',
+    primary: '#12151C',
+    secondary: '#242A36',
+    accent: '#C9FF22',
+    image: '/images/jersey-pro.jpg',
+  },
+  {
+    label: 'White / Black',
+    primary: '#F1F3F5',
+    secondary: '#D1D5DB',
+    accent: '#111318',
+    image: '/images/jersey-white.jpg',
+  },
+  {
+    label: 'Royal / Sky',
+    primary: '#1D4ED8',
+    secondary: '#1E3A8A',
+    accent: '#38BDF8',
+    image: '/images/jersey-blue.jpg',
+  },
+  {
+    label: 'Red / Gold',
+    primary: '#B91C1C',
+    secondary: '#450A0A',
+    accent: '#FDE047',
+    image: '/images/jersey-pro.jpg',
+  },
+  {
+    label: 'Green / Gold',
+    primary: '#065F46',
+    secondary: '#022C22',
+    accent: '#FACC15',
+    image: '/images/jersey-pro.jpg',
+  },
 ];
 
 const PATTERNS = [
-  { id: 'raglan', label: 'Classic Raglan' },
   { id: 'sash', label: 'Diagonal Sash' },
   { id: 'stripe', label: 'Center Stripe' },
   { id: 'horizon', label: 'Two-Tone' },
@@ -26,7 +55,7 @@ export default function JerseyStudio({ compact = false }) {
   const navigate = useNavigate();
 
   const [paletteIdx, setPaletteIdx] = useState(0);
-  const [pattern, setPattern] = useState('raglan');
+  const [pattern, setPattern] = useState('sash');
   const [teamName, setTeamName] = useState('VECTRA FC');
   const [squadNumber, setSquadNumber] = useState('10');
   const [selectedSize, setSelectedSize] = useState('M');
@@ -70,7 +99,7 @@ export default function JerseyStudio({ compact = false }) {
         size: selectedSize,
         quantity: 1,
         unitPrice: 1499,
-        image: '/images/jersey-pro.jpg',
+        image: activePalette.image || '/images/jersey-pro.jpg',
         notes: summary,
       },
       false
@@ -123,15 +152,6 @@ export default function JerseyStudio({ compact = false }) {
 
             <g clipPath="url(#torsoClip)">
               <rect x="30" y="30" width="300" height="350" fill={primary} />
-
-              {pattern === 'raglan' && (
-                <>
-                  <path d="M40 112 L130 50 L114 156 L68 178 Z" fill={secondary} />
-                  <path d="M320 112 L230 50 L246 156 L292 178 Z" fill={secondary} />
-                  <path d="M52 102 L126 52 L132 62 L58 112 Z" fill={accent} />
-                  <path d="M308 102 L234 52 L228 62 L302 112 Z" fill={accent} />
-                </>
-              )}
 
               {pattern === 'sash' && (
                 <>

@@ -11,6 +11,8 @@ export default function ProductCard({ product, onInspect }) {
   );
 
   const activeColor = product.colors[selectedColorIdx] || product.colors[0];
+  const displayImage = activeColor.image || product.image;
+  const displayFilter = activeColor.filter || 'none';
   const bagEntry = quoteItems.find(
     (entry) =>
       entry.productId === product.id &&
@@ -23,7 +25,12 @@ export default function ProductCard({ product, onInspect }) {
   return (
     <article className="product-card">
       <div className="product-card-media">
-        <img src={product.image} alt={product.name} loading="lazy" />
+        <img
+          src={displayImage}
+          alt={`${product.name} in ${activeColor.name}`}
+          loading="lazy"
+          style={{ filter: displayFilter }}
+        />
         <span className="product-card-badge">{product.badge}</span>
         <span className="product-card-spec">{product.shortSpec}</span>
       </div>
@@ -107,7 +114,8 @@ export default function ProductCard({ product, onInspect }) {
                     size: selectedSize,
                     quantity: 1,
                     unitPrice: product.price,
-                    image: product.image,
+                    image: displayImage,
+                    imageFilter: displayFilter,
                     notes: '',
                   },
                   false

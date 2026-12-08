@@ -14,6 +14,9 @@ export default function ProductModal({ product, onClose }) {
   if (!product) return null;
 
   const activeUnitPrice = product.price;
+  const activeColor = product.colors[selectedColor] || product.colors[0];
+  const displayImage = activeColor.image || product.image;
+  const displayFilter = activeColor.filter || 'none';
 
   return (
     <div
@@ -34,7 +37,11 @@ export default function ProductModal({ product, onClose }) {
         </button>
 
         <div className="modal-media">
-          <img src={product.image} alt={product.name} />
+          <img
+            src={displayImage}
+            alt={`${product.name} in ${activeColor.name}`}
+            style={{ filter: displayFilter }}
+          />
         </div>
 
         <div className="modal-content">
@@ -177,7 +184,8 @@ export default function ProductModal({ product, onClose }) {
                   size: product.sizes[selectedSize],
                   quantity: qty,
                   unitPrice: product.price,
-                  image: product.image,
+                  image: displayImage,
+                  imageFilter: displayFilter,
                   notes: '',
                 });
                 onClose();

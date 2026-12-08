@@ -90,7 +90,11 @@ export default function QuoteDrawer() {
           ) : (
             quoteItems.map((item) => (
               <div key={item.uid} className="drawer-item">
-                <img src={item.image} alt={item.name} />
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  style={{ filter: item.imageFilter || 'none' }}
+                />
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                   <div
                     style={{
