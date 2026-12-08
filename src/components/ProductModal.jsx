@@ -16,7 +16,6 @@ export default function ProductModal({ product, onClose }) {
   const activeUnitPrice = product.price;
   const activeColor = product.colors[selectedColor] || product.colors[0];
   const displayImage = activeColor.image || product.image;
-  const displayFilter = activeColor.filter || 'none';
 
   return (
     <div
@@ -40,7 +39,6 @@ export default function ProductModal({ product, onClose }) {
           <img
             src={displayImage}
             alt={`${product.name} in ${activeColor.name}`}
-            style={{ filter: displayFilter }}
           />
         </div>
 
@@ -185,7 +183,6 @@ export default function ProductModal({ product, onClose }) {
                   quantity: qty,
                   unitPrice: product.price,
                   image: displayImage,
-                  imageFilter: displayFilter,
                   notes: '',
                 });
                 onClose();
